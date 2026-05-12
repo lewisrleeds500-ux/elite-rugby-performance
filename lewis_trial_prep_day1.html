@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lewis — Trial Prep Day 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f11;
+  --bg2: #151619;
+  --bg3: #1c1d22;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #f0f0ef;
+  --muted: #8a8a8a;
+  --dim: #555;
+  --accent: #d4f53c;
+  --accent2: #a8c430;
+  --red: #ff5c5c;
+  --amber: #f59e0b;
+  --blue: #4fa3e8;
+  --green: #34d399;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 0;
+}
+
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+}
+
+/* HEADER */
+.header {
+  border-bottom: 1px solid var(--border2);
+  padding-bottom: 28px;
+  margin-bottom: 40px;
+}
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.header-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.header-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--text);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.header-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.header-meta {
+  text-align: right;
+}
+.meta-line {
+  font-size: 13px;
+  color: var(--muted);
+}
+.meta-line strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+.stat {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.stat-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.stat-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.stat-sub {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+/* SECTION */
+.section {
+  margin-bottom: 40px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.section-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  padding: 1px 7px;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--text);
+}
+.section-time {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* EXERCISE TABLE */
+.ex-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ex-table thead {
+  background: var(--bg3);
+}
+.ex-table th {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 9px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.ex-table th:not(:first-child) { text-align: center; }
+.ex-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.ex-table tr:last-child td { border-bottom: none; }
+.ex-table tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+.ex-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+.ex-detail {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.ex-cell {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+.ex-cell.muted { color: var(--muted); font-size: 13px; }
+.note-cell {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+.tag-keep { background: rgba(52,211,153,.12); color: var(--green); border: 1px solid rgba(52,211,153,.25); }
+.tag-mod { background: rgba(245,158,11,.12); color: var(--amber); border: 1px solid rgba(245,158,11,.25); }
+.tag-new { background: rgba(79,163,232,.12); color: var(--blue); border: 1px solid rgba(79,163,232,.25); }
+.tag-cut { background: rgba(255,92,92,.1); color: var(--red); border: 1px solid rgba(255,92,92,.2); }
+
+/* STRETCH TABLE */
+.stretch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+}
+.stretch-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.stretch-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.stretch-spec {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.stretch-pill {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  background: rgba(212,245,60,.08);
+  border: 1px solid rgba(212,245,60,.2);
+  border-radius: 3px;
+  padding: 1px 7px;
+}
+.stretch-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* CHECKLIST */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.check-item:hover { border-color: var(--border2); }
+.check-item.done { opacity: .4; }
+.check-item.done .check-box { background: var(--accent); border-color: var(--accent); }
+.check-item.done .check-box::after { opacity: 1; }
+.check-box {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border: 1.5px solid var(--border2);
+  border-radius: 4px;
+  margin-top: 2px;
+  position: relative;
+  transition: background .15s;
+}
+.check-box::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #0e0f11;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+  opacity: 0;
+}
+.check-time {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 52px;
+  padding-top: 1px;
+}
+.check-body { flex: 1; }
+.check-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 1px;
+}
+.check-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.check-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: 8px;
+}
+.badge-req { background: rgba(255,92,92,.12); color: var(--red); border: 1px solid rgba(255,92,92,.25); }
+.badge-key { background: rgba(212,245,60,.1); color: var(--accent); border: 1px solid rgba(212,245,60,.2); }
+
+/* TRIAL BLOCK */
+.trial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.trial-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+.trial-card-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.trial-card-val {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.3;
+}
+.trial-card.accent-card {
+  border-color: rgba(212,245,60,.3);
+  background: rgba(212,245,60,.04);
+}
+.trial-card.accent-card .trial-card-val { color: var(--accent); }
+
+/* CUT BLOCK */
+.cut-section {
+  background: rgba(255,92,92,.05);
+  border: 1px solid rgba(255,92,92,.2);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.cut-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+.cut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cut-item {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+}
+.cut-name-text { font-weight: 600; color: #ff8080; min-width: 160px; }
+.cut-reason-text { color: var(--muted); }
+
+/* FOOTER */
+.footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-left {
+  font-size: 12px;
+  color: var(--dim);
+}
+.footer-right {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+/* ALERT */
+.alert {
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.alert-amber {
+  background: rgba(245,158,11,.08);
+  border: 1px solid rgba(245,158,11,.25);
+  color: #c9973a;
+}
+.alert-amber strong { color: var(--amber); }
+.alert-red {
+  background: rgba(255,92,92,.07);
+  border: 1px solid rgba(255,92,92,.2);
+  color: #cc6060;
+}
+.alert-red strong { color: var(--red); }
+
+@media print {
+  body { background: white; color: black; }
+  .page { padding: 20px; }
+  * { color: black !important; background: white !important; border-color: #ddd !important; }
+}
+
+@media (max-width: 600px) {
+  .page { padding: 24px 16px 60px; }
+  .header-title { font-size: 32px; }
+  .ex-table { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-eyebrow">NSWCCC Trials — Trial Eve</div>
+      <div class="header-title">Day 1 — Session Plan</div>
+      <div class="header-sub">Neural priming · Full body · 90 minutes · Tuesday 12 May 2026</div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-line"><strong>Lewis</strong> — Fullback / Outside Back</div>
+      <div class="meta-line">68 kg · 170 cm · Right-foot dominant</div>
+      <div class="meta-line" style="margin-top:6px;color:#d4f53c">Trials tomorrow — 13 May 2026</div>
+    </div>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-label">Duration</div><div class="stat-val">90 min</div><div class="stat-sub">Including stretches</div></div>
+    <div class="stat"><div class="stat-label">Intensity</div><div class="stat-val">65–75%</div><div class="stat-sub">Compound lifts</div></div>
+    <div class="stat"><div class="stat-label">Power sets</div><div class="stat-val">100%</div><div class="stat-sub">Intent, not load</div></div>
+    <div class="stat"><div class="stat-label">Goal</div><div class="stat-val">Sharp</div><div class="stat-sub">Not tired</div></div>
+    <div class="stat"><div class="stat-label">Tomorrow</div><div class="stat-val">NSWCCC</div><div class="stat-sub">Field 2, Daceyville</div></div>
+  </div>
+</div>
+
+<!-- WHAT'S CHANGED -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">Logic</span>
+    <span class="section-title">What changed and why</span>
+  </div>
+  <div class="cut-section">
+    <div class="cut-title">Removed completely — DOMS or fatigue risk</div>
+    <div class="cut-list">
+      <div class="cut-item"><span class="cut-name-text">Nordic curls</span><span class="cut-reason-text">Highest DOMS risk in the program. With your hamstring strain history, even one set creates 24–48hr soreness. Absolute no today.</span></div>
+      <div class="cut-item"><span class="cut-name-text">Wall drive sprints</span><span class="cut-reason-text">Can't perform these — removed entirely. CMJ and broad jumps replace the CNS stimulus.</span></div>
+      <div class="cut-item"><span class="cut-name-text">Falling starts / dives</span><span class="cut-reason-text">Can't perform — removed. Speed work replaced with vertical and horizontal jumps.</span></div>
+      <div class="cut-item"><span class="cut-name-text">Failure sets / AMRAP</span><span class="cut-reason-text">Nothing goes to failure today. Stop 2–3 reps short of where things get hard on every single set.</span></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="tag tag-keep">Keep</span><span style="font-size:13px;color:var(--muted);padding-top:1px"> = unchanged from your program &nbsp;</span>
+    <span class="tag tag-mod">Modified</span><span style="font-size:13px;color:var(--muted);padding-top:1px"> = kept but volume/load reduced &nbsp;</span>
+    <span class="tag tag-new">New</span><span style="font-size:13px;color:var(--muted);padding-top:1px"> = added for tonight's session</span>
+  </div>
+</div>
+
+<!-- BLOCK A: WARM-UP -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">A</span>
+    <span class="section-title">Dynamic warm-up</span>
+    <span class="section-time">≈ 10 min</span>
+  </div>
+  <table class="ex-table">
+    <thead>
+      <tr>
+        <th style="width:35%">Exercise</th>
+        <th>Sets</th>
+        <th>Reps / Distance</th>
+        <th>Rest</th>
+        <th style="width:30%">Coaching note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="tag tag-new">New</div><div class="ex-name">Leg swings — front/back</div><div class="ex-detail">Standing, hold a wall or rack for balance</div></td>
+        <td class="ex-cell">2</td>
+        <td class="ex-cell">12 each leg</td>
+        <td class="ex-cell muted">None</td>
+        <td class="note-cell">Loose hip, progressive range. Not aggressive — just waking up the joint.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-new">New</div><div class="ex-name">Lateral leg swings</div><div class="ex-detail">Side-to-side, same wall hold</div></td>
+        <td class="ex-cell">2</td>
+        <td class="ex-cell">10 each leg</td>
+        <td class="ex-cell muted">None</td>
+        <td class="note-cell">Groin and glute med activation. Don't swing to end-range until you've done both sets.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-new">New</div><div class="ex-name">World's greatest stretch</div><div class="ex-detail">Lunge + T-spine rotation</div></td>
+        <td class="ex-cell">1</td>
+        <td class="ex-cell">5 each side</td>
+        <td class="ex-cell muted">None</td>
+        <td class="note-cell">Slow and deliberate. Elbow to ground, rotate up fully. Best all-in-one prep for this session.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-new">New</div><div class="ex-name">Bodyweight glute bridge</div><div class="ex-detail">Lying on floor, double-leg</div></td>
+        <td class="ex-cell">2</td>
+        <td class="ex-cell">12</td>
+        <td class="ex-cell muted">20 sec</td>
+        <td class="note-cell">Pre-activates glutes before hip thrusts. Squeeze hard at the top for 1 second.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-new">New</div><div class="ex-name">Arm circles + cross-body swings</div><div class="ex-detail">Shoulders and thoracic spine</div></td>
+        <td class="ex-cell">1</td>
+        <td class="ex-cell">10 each direction</td>
+        <td class="ex-cell muted">None</td>
+        <td class="note-cell">Prep for landmine and cable row. Big circles, full range. Shake out the shoulder tightness.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- BLOCK B: POWER / CNS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">B</span>
+    <span class="section-title">Power / CNS activation</span>
+    <span class="section-time">≈ 12 min</span>
+  </div>
+  <div class="alert alert-amber"><strong>No wall drives or falling starts.</strong> Replaced with jump-based power work. Same CNS stimulus — fires fast-twitch without the sprint demand. Full rest between every set. If you rush rest here, you're doing conditioning work, not power work.</div>
+  <table class="ex-table">
+    <thead>
+      <tr>
+        <th style="width:35%">Exercise</th>
+        <th>Sets</th>
+        <th>Reps</th>
+        <th>Rest</th>
+        <th style="width:30%">Coaching note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="tag tag-new">New</div><div class="ex-name">Countermovement jump (CMJ)</div><div class="ex-detail">Two feet, max height, soft landing</div></td>
+        <td class="ex-cell">4</td>
+        <td class="ex-cell">3</td>
+        <td class="ex-cell">90 sec</td>
+        <td class="note-cell">Dip quickly, explode fully. Arms drive up. Land soft through hips and knees — no hard landings. Reset fully between reps. Max intent every jump.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-new">New</div><div class="ex-name">Broad jump</div><div class="ex-detail">Two feet, horizontal max distance, stick landing</div></td>
+        <td class="ex-cell">3</td>
+        <td class="ex-cell">2</td>
+        <td class="ex-cell">90 sec</td>
+        <td class="note-cell">Max horizontal distance. Swing arms back and drive forward. Stick the landing — hold for 2 sec. Short reps = pure power output. Walk back slowly between each jump.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- BLOCK C: LOWER -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">C</span>
+    <span class="section-title">Lower body</span>
+    <span class="section-time">≈ 30 min</span>
+  </div>
+  <table class="ex-table">
+    <thead>
+      <tr>
+        <th style="width:35%">Exercise</th>
+        <th>Sets</th>
+        <th>Reps</th>
+        <th>Load</th>
+        <th>Rest</th>
+        <th style="width:25%">Coaching note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="tag tag-mod">Modified</div><div class="ex-name">Box squat</div><div class="ex-detail">Controlled sit, explosive drive off box</div></td>
+        <td class="ex-cell">4</td>
+        <td class="ex-cell">4</td>
+        <td class="ex-cell">70%</td>
+        <td class="ex-cell">2.5 min</td>
+        <td class="note-cell">Sit to box with control, pause briefly, then explode up. The weight is light on purpose — the intent is speed off the box, not load. Stop after 4 reps regardless of how easy it feels.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-mod">Modified</div><div class="ex-name">Barbell hip thrust</div><div class="ex-detail">Back on bench, full extension at top</div></td>
+        <td class="ex-cell">4</td>
+        <td class="ex-cell">5</td>
+        <td class="ex-cell">65%</td>
+        <td class="ex-cell">2 min</td>
+        <td class="note-cell">Hard glute squeeze at the top for 1 full second every rep. Posterior chain reinforcement without loading the hammies hard. Slight reduction from your normal working load.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-mod">Modified</div><div class="ex-name">Hanging knee raise</div><div class="ex-detail">Dead hang, controlled raise to parallel or above</div></td>
+        <td class="ex-cell">3</td>
+        <td class="ex-cell">10</td>
+        <td class="ex-cell muted">Bodyweight</td>
+        <td class="ex-cell">90 sec</td>
+        <td class="note-cell">Capped at 10 — stop well before failure. Slow lower on every rep. Trunk stability without spinal fatigue. Do not kip or swing.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- BLOCK D: UPPER -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">D</span>
+    <span class="section-title">Upper body</span>
+    <span class="section-time">≈ 20 min</span>
+  </div>
+  <table class="ex-table">
+    <thead>
+      <tr>
+        <th style="width:35%">Exercise</th>
+        <th>Sets</th>
+        <th>Reps</th>
+        <th>Load</th>
+        <th>Rest</th>
+        <th style="width:25%">Coaching note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="tag tag-keep">Keep</div><div class="ex-name">Landmine press</div><div class="ex-detail">Single arm, staggered stance</div></td>
+        <td class="ex-cell">3</td>
+        <td class="ex-cell">5 each arm</td>
+        <td class="ex-cell">65%</td>
+        <td class="ex-cell">90 sec</td>
+        <td class="note-cell">Press from shoulder height, full lockout. Staggered stance activates the trunk as a unit. No arching through the lower back. Fast press, controlled lower.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-keep">Keep</div><div class="ex-name">Cable row</div><div class="ex-detail">Seated or standing, neutral grip</div></td>
+        <td class="ex-cell">3</td>
+        <td class="ex-cell">6</td>
+        <td class="ex-cell">65%</td>
+        <td class="ex-cell">90 sec</td>
+        <td class="note-cell">Focus on scapular retraction at the peak — squeeze and hold 1 second. No shrugging. Upper back and posterior shoulder — both relevant for contact and passing.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-new">New</div><div class="ex-name">Band pull-apart</div><div class="ex-detail">Arms straight in front, pull to chest height</div></td>
+        <td class="ex-cell">3</td>
+        <td class="ex-cell">15</td>
+        <td class="ex-cell muted">Band</td>
+        <td class="ex-cell">60 sec</td>
+        <td class="note-cell">Directly addresses your shoulder tightness. Slow and deliberate — feel the rear delt and rhomboid work. Zero fatigue cost, high benefit for tomorrow's catching and passing loads.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-new">New</div><div class="ex-name">Push-up — slow tempo</div><div class="ex-detail">3 sec lower, pause, 1 sec press</div></td>
+        <td class="ex-cell">2</td>
+        <td class="ex-cell">8</td>
+        <td class="ex-cell muted">Bodyweight</td>
+        <td class="ex-cell">60 sec</td>
+        <td class="note-cell">Tempo push-up — not for fatigue, for upper chest and shoulder stability. Stop at 8 regardless. This rounds out the upper push/pull balance without adding DOMS risk.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- BLOCK E: ACCESSORIES -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">E</span>
+    <span class="section-title">Accessories</span>
+    <span class="section-time">≈ 8 min</span>
+  </div>
+  <table class="ex-table">
+    <thead>
+      <tr>
+        <th style="width:35%">Exercise</th>
+        <th>Sets</th>
+        <th>Reps / Distance</th>
+        <th>Rest</th>
+        <th style="width:30%">Coaching note</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="tag tag-keep">Keep</div><div class="ex-name">Ankling drills</div><div class="ex-detail">Fast ground contact, upright posture</div></td>
+        <td class="ex-cell">2</td>
+        <td class="ex-cell">20m</td>
+        <td class="ex-cell">60 sec</td>
+        <td class="note-cell">Pure movement quality. Stiffness and rhythm. Slight increase from 15m — still no fatigue cost. Focus on cadence not speed.</td>
+      </tr>
+      <tr>
+        <td><div class="tag tag-mod">Modified</div><div class="ex-name">Med ball overhead slam</div><div class="ex-detail">Full extension overhead, maximum slam</div></td>
+        <td class="ex-cell">3</td>
+        <td class="ex-cell">5</td>
+        <td class="ex-cell">75 sec</td>
+        <td class="note-cell">5 maximal slams, full reset between each. If you were doing 10–12 reps, stop at 5. The last reps of a long set are fatigue reps — not power reps. Total intent on every single slam.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- BLOCK F: STRETCHING -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">F</span>
+    <span class="section-title">Cool-down stretches</span>
+    <span class="section-time">≈ 12 min</span>
+  </div>
+  <div class="alert alert-amber" style="margin-bottom:14px"><strong>Do not skip this block.</strong> These 12 minutes directly affect how you feel tomorrow morning. Go in order. Hold every duration — don't rush.</div>
+  <div class="stretch-grid">
+    <div class="stretch-card">
+      <div class="stretch-name">Hip flexor lunge stretch</div>
+      <div class="stretch-spec"><span class="stretch-pill">90 sec each side</span></div>
+      <div class="stretch-note">Low lunge, back knee on floor. Tall spine, drive hip forward gently. Critical given your tight hip flexors — spend the full time here.</div>
+    </div>
+    <div class="stretch-card">
+      <div class="stretch-name">Standing hamstring nerve floss</div>
+      <div class="stretch-spec"><span class="stretch-pill">10 reps each side</span></div>
+      <div class="stretch-note">Standing, foot on low surface. Alternate knee extension and flex slowly. Not aggressive — this is neural tissue mobility, not a stretch. Given your hamstring strain history, stay controlled.</div>
+    </div>
+    <div class="stretch-card">
+      <div class="stretch-name">Figure-4 / pigeon pose</div>
+      <div class="stretch-spec"><span class="stretch-pill">60 sec each side</span></div>
+      <div class="stretch-note">Lying figure-4 or full pigeon on the mat. Targets glute med and piriformis — direct hip flexor antagonist. Breathe into it.</div>
+    </div>
+    <div class="stretch-card">
+      <div class="stretch-name">Thoracic rotation — half-kneeling</div>
+      <div class="stretch-spec"><span class="stretch-pill">8 reps each side</span></div>
+      <div class="stretch-note">Half-kneeling, hand behind head, rotate upper back fully. Unlocks the neck and shoulder tightness. Slow rotation — hold briefly at end range each rep.</div>
+    </div>
+    <div class="stretch-card">
+      <div class="stretch-name">Shoulder cross-body stretch</div>
+      <div class="stretch-spec"><span class="stretch-pill">45 sec each side</span></div>
+      <div class="stretch-note">Arm across chest, opposite hand on elbow. Posterior shoulder capsule. Directly targets your existing shoulder tightness.</div>
+    </div>
+    <div class="stretch-card">
+      <div class="stretch-name">Standing calf + ankle stretch</div>
+      <div class="stretch-spec"><span class="stretch-pill">45 sec each side</span></div>
+      <div class="stretch-note">Heel on floor, toes raised against wall. Straight leg then slightly bent knee — gets both gastrocnemius and soleus. Ankle mobility matters tomorrow on wet ground.</div>
+    </div>
+    <div class="stretch-card">
+      <div class="stretch-name">Child's pose</div>
+      <div class="stretch-spec"><span class="stretch-pill">60 sec</span></div>
+      <div class="stretch-note">Arms extended, hips to heels. Full thoracic and lat release. Walk arms slightly right then left to get each lat separately. End the session here.</div>
+    </div>
+  </div>
+</div>
+
+<!-- AFTER THE SESSION -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">+</span>
+    <span class="section-title">After the gym — immediate</span>
+    <span class="section-time">≈ 25 min</span>
+  </div>
+  <div class="checklist">
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">Now</div>
+      <div class="check-body">
+        <div class="check-label">Pool — 10 min easy laps <span class="check-badge badge-key">Do this</span></div>
+        <div class="check-desc">Light freestyle only. Active flush — not conditioning. Keeps the tissue supple and moves blood through what you just loaded.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">+10</div>
+      <div class="check-body">
+        <div class="check-label">Steam room — 8 min <span class="check-badge badge-key">Do this</span></div>
+        <div class="check-desc">No cold plunge today — that's for tomorrow night after trials. Steam keeps tissue warm and mobile. Don't go past 10 minutes.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">+25</div>
+      <div class="check-body">
+        <div class="check-label">Eat within 30 min of finishing <span class="check-badge badge-req">Important</span></div>
+        <div class="check-desc">Protein + carbs. Chicken + rice, or equivalent. This is your carb pre-load window for tomorrow. Don't wait until dinner.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TONIGHT -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">Tonight</span>
+    <span class="section-title">Everything you need to do before bed</span>
+  </div>
+  <div class="checklist">
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">7:00</div>
+      <div class="check-body">
+        <div class="check-label">Carb-loading dinner <span class="check-badge badge-key">Fuel load</span></div>
+        <div class="check-desc">Pasta or rice + lean protein (chicken, tuna, eggs). Aim for 150–180g carbs. No heavy fat, no spicy food. Done by 7:30pm — you need time to digest before sleep.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">7:00</div>
+      <div class="check-body">
+        <div class="check-label">Electrolyte hydration with dinner</div>
+        <div class="check-desc">500–750ml water with a pinch of salt or an electrolyte tab. Sodium tells your body to hold fluid overnight. Don't drink 2L trying to catch up — you'll just urinate all night.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">8:00</div>
+      <div class="check-body">
+        <div class="check-label">Pack your bag — tonight, not tomorrow morning <span class="check-badge badge-req">Do not skip</span></div>
+        <div class="check-desc">Jersey · Match shorts · Rugby socks (×2 pairs) · Studded boots (check studs tight) · Mouthguard · Strapping tape · Water bottle ×2 · Electrolyte tabs · Lunch · Snacks ×3 · Spare dry top · Spare socks · Small towel · Sunscreen · Compression shorts · Tracksuit / warm-up jacket · Headgear if you use it</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">8:45</div>
+      <div class="check-body">
+        <div class="check-label">1B night stretching protocol</div>
+        <div class="check-desc">Your standard protocol + extra emphasis: hip flexor lunge stretch (2 min each side), hamstring nerve floss (10 reps each side — slow), shoulder cross-body (45 sec each side). This determines how you feel tomorrow morning.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">9:15</div>
+      <div class="check-body">
+        <div class="check-label">Check boots and studs</div>
+        <div class="check-desc">55% rain chance tomorrow — longer studs for wet/soft ground. Make sure every stud is tight tonight. Loose studs on wet turf = ankle risk.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">9:30</div>
+      <div class="check-body">
+        <div class="check-label">Visualisation — 15 min, lights off <span class="check-badge badge-key">Mental prep</span></div>
+        <div class="check-desc">Three scenarios in real detail: (1) High ball under pressure — call "mine!", two hands, distribute. (2) Defensive read — hold your line, slide, make the tackle. (3) Counter-attack from kick receipt — beat one player, kick long to pin them. Feel the cold air, the ball weight, the noise. Calm pace, not psyched-up.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">10:00</div>
+      <div class="check-body">
+        <div class="check-label">Phone away — lights out <span class="check-badge badge-req">Hard stop</span></div>
+        <div class="check-desc">Phone on DND, face-down or out of the room. 20 minutes of scrolling costs you 30–45 min of sleep onset. Target 8.5–9 hours. If you can't sleep, lying still with eyes closed is still restorative — don't stress about it.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">Tonight</div>
+      <div class="check-body">
+        <div class="check-label">Know your school and diocese name</div>
+        <div class="check-desc">They'll ask at check-in. Sounds obvious — don't fumble it. Also confirm your travel route to Rowland Park, Bunnerong Rd, Daceyville NSW 2032 and leave buffer time.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">Tonight</div>
+      <div class="check-body">
+        <div class="check-label">Kit question — email Drew Ferguson if unsure</div>
+        <div class="check-desc">No kit has been issued. Wear your school rugby jersey, match shorts, and rugby socks. Cleanest and most professional set you have. Email: drew.ferguson@csnsw.catholic.edu.au if you need confirmation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOMORROW -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">Tomorrow</span>
+    <span class="section-title">Wednesday 13 May — trial day</span>
+  </div>
+
+  <div class="trial-grid" style="margin-bottom:14px">
+    <div class="trial-card accent-card"><div class="trial-card-label">Venue</div><div class="trial-card-val">Rowland Park<br>Bunnerong Rd, Daceyville NSW 2032</div></div>
+    <div class="trial-card accent-card"><div class="trial-card-label">Your field</div><div class="trial-card-val">Field 2<br>(16s are on Field 2)</div></div>
+    <div class="trial-card accent-card"><div class="trial-card-label">Check-in time</div><div class="trial-card-val">9:15am<br>Be there by 8:45am</div></div>
+    <div class="trial-card accent-card"><div class="trial-card-label">Finish</div><div class="trial-card-val">3:00pm<br>Stay for player meeting</div></div>
+  </div>
+
+  <div class="checklist">
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">6:30</div>
+      <div class="check-body">
+        <div class="check-label">Wake up — 500ml water immediately</div>
+        <div class="check-desc">Pinch of salt in the water or an electrolyte tab. Check urine — pale yellow = good. Dark = you're behind.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">7:00</div>
+      <div class="check-body">
+        <div class="check-label">Breakfast <span class="check-badge badge-key">Fuel</span></div>
+        <div class="check-desc">Oats + banana + honey, or 2–3 slices white toast + peanut butter + honey. ~80g carbs, moderate protein, low fat. Eat by 7:15 at the latest — you need 2.5+ hours before session one.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">7:30</div>
+      <div class="check-body">
+        <div class="check-label">1C pre-field mobility — 15 min</div>
+        <div class="check-desc">Leg swings, hip circles, world's greatest stretch, arm cross-body. Light and deliberate. You're warming tissue, not training.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">8:15</div>
+      <div class="check-body">
+        <div class="check-label">Leave for Daceyville <span class="check-badge badge-req">Leave buffer</span></div>
+        <div class="check-desc">Eat a banana + 2 rice cakes in the car. Sip 250–300ml water on the way. Check route tonight.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">8:45</div>
+      <div class="check-body">
+        <div class="check-label">Arrive — locate Field 2</div>
+        <div class="check-desc">Find the toilets. Get your bearings. Start light movement. Do not stand still and go cold.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">9:15</div>
+      <div class="check-body">
+        <div class="check-label">Official player check-in <span class="check-badge badge-req">Mandatory</span></div>
+        <div class="check-desc">Name, school, diocese. Mouthguard in. Jersey on. Be calm and ready.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">9:15–45</div>
+      <div class="check-body">
+        <div class="check-label">Self-activation window <span class="check-badge badge-key">CNS prime</span></div>
+        <div class="check-desc">6–8 short sprint accelerations to 90% over 15–20m. 4 explosive jump landings. Reactive ball work if someone else is around. Tell your body it's in fast mode before the game finds out.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">11:30</div>
+      <div class="check-body">
+        <div class="check-label">Break — refuel and stay warm</div>
+        <div class="check-desc">Half sandwich or banana + rice cakes. 300–400ml fluid with electrolytes. Stretch hamstrings and calves lightly. Keep moving — don't sit and go cold. This is where mid-day fatigue hits. Stay present.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">1:30</div>
+      <div class="check-body">
+        <div class="check-label">Mental reset before session three</div>
+        <div class="check-desc">Drink. Small snack. Sit 2 min alone. Say internally: "Next play is all that matters." Session three is the decisive window — selectors remember what they last saw. Empty the tank here.</div>
+      </div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-time">2:30</div>
+      <div class="check-body">
+        <div class="check-label">Stay behind for player meeting <span class="check-badge badge-req">Mandatory</span></div>
+        <div class="check-desc">Team announced. Shadows selected but not named. Stay regardless of outcome. Behave professionally. Shadows are still in the pathway.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENTAL CHECKLIST -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">Mind</span>
+    <span class="section-title">In-game mental loop</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--accent);line-height:1">01</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin:4px 0 2px">Position</div>
+      <div style="font-size:12px;color:var(--muted)">Where are you relative to the ball? Adjust constantly.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--accent);line-height:1">02</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin:4px 0 2px">Communicate</div>
+      <div style="font-size:12px;color:var(--muted)">Say something specific every 30 seconds. Never go silent.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--accent);line-height:1">03</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin:4px 0 2px">Decide</div>
+      <div style="font-size:12px;color:var(--muted)">Make the right call, not the flashy one. Selectors see the decision.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--accent);line-height:1">04</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin:4px 0 2px">Effort</div>
+      <div style="font-size:12px;color:var(--muted)">Sprint back every time. Selectors clock who jogs back.</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--accent);line-height:1">05</div>
+      <div style="font-size:14px;font-weight:600;color:var(--text);margin:4px 0 2px">Reset</div>
+      <div style="font-size:12px;color:var(--muted)">One breath. Shake out. "Next play." Act within 5 seconds.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">Generated: Tuesday 12 May 2026 · NSWCCC U16 Rugby Union — Field 2, Rowland Park, Daceyville</div>
+  <div class="footer-right">Lewis — Fullback #15</div>
+</div>
+
+</div>
+
+<script>
+function toggle(el) {
+  el.classList.toggle('done');
+}
+</script>
+
+</body>
+</html>
